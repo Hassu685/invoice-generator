@@ -1,6 +1,6 @@
 import Link from "next/link";
 import SalarySlipTool from "@/components/SalarySlipTool";
-import Header from "@/components/Header";
+import SalaryHeader from "@/components/SalaryHeader";
 import Footer from "@/components/Footer";
 import { absoluteUrl } from "@/lib/siteConfig";
 
@@ -51,51 +51,51 @@ const jsonLd = [
 export default function SalarySlipPage() {
   return (
     <main className="min-h-screen">
-      <Header />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <SalaryHeader />
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
 
-        <h1 className="text-3xl sm:text-4xl font-bold mb-3" style={{ color: "#1c2541" }}>
-          Free Salary Slip Generator
-        </h1>
-        <p className="mb-8 max-w-2xl" style={{ color: "#4b5563" }}>
-          Fill in the employee and company details, add earnings and deductions, and get a clean
-          salary slip with the net pay worked out for you. Save it as a PDF in one click. No sign-up.
+      <h1 className="text-3xl sm:text-4xl font-bold mb-3" style={{ color: "#1c2541" }}>
+        Free Salary Slip Generator
+      </h1>
+      <p className="mb-8 max-w-2xl" style={{ color: "#4b5563" }}>
+        Fill in the employee and company details, add earnings and deductions, and get a clean
+        salary slip with the net pay worked out for you. Save it as a PDF in one click. No sign-up.
+      </p>
+
+      <SalarySlipTool />
+
+      <section className="mt-14 max-w-3xl space-y-4" style={{ color: "#374151" }}>
+        <h2 className="text-2xl font-semibold" style={{ color: "#1c2541" }}>What goes on a salary slip?</h2>
+        <p>
+          A good salary slip lists the company and employee details, the pay month, every earning
+          (basic salary, house rent, medical, transport and other allowances), every deduction
+          (income tax, provident fund, loans), and the final net salary. It helps employees prove
+          income for loans, visas and rentals, and helps small businesses keep clear payroll records.
+        </p>
+        <h2 className="text-2xl font-semibold" style={{ color: "#1c2541" }}>How to make a salary slip</h2>
+        <ol className="list-decimal pl-6 space-y-1">
+          <li>Choose the currency and salary month.</li>
+          <li>Enter the company and employee details.</li>
+          <li>Add each earning and deduction with its amount.</li>
+          <li>Check the net salary in the preview.</li>
+          <li>Click Download / Print PDF and save the file.</li>
+        </ol>
+        <p>
+          Need to bill a client instead? Try our <Link href="/" style={{ color: "#2e7d6b", fontWeight: 600 }}>free invoice generator</Link>.
         </p>
 
-        <SalarySlipTool />
-
-        <section className="mt-14 max-w-3xl space-y-4" style={{ color: "#374151" }}>
-          <h2 className="text-2xl font-semibold" style={{ color: "#1c2541" }}>What goes on a salary slip?</h2>
-          <p>
-            A good salary slip lists the company and employee details, the pay month, every earning
-            (basic salary, house rent, medical, transport and other allowances), every deduction
-            (income tax, provident fund, loans), and the final net salary. It helps employees prove
-            income for loans, visas and rentals, and helps small businesses keep clear payroll records.
-          </p>
-          <h2 className="text-2xl font-semibold" style={{ color: "#1c2541" }}>How to make a salary slip</h2>
-          <ol className="list-decimal pl-6 space-y-1">
-            <li>Choose the currency and salary month.</li>
-            <li>Enter the company and employee details.</li>
-            <li>Add each earning and deduction with its amount.</li>
-            <li>Check the net salary in the preview.</li>
-            <li>Click Download / Print PDF and save the file.</li>
-          </ol>
-          <p>
-            Need to bill a client instead? Try our <Link href="/" style={{ color: "#2e7d6b", fontWeight: 600 }}>free invoice generator</Link>.
-          </p>
-
-          <h2 className="text-2xl font-semibold pt-4" style={{ color: "#1c2541" }}>Frequently asked questions</h2>
-          {FAQ.map(([q, a]) => (
-            <div key={q}>
-              <h3 className="font-semibold" style={{ color: "#1c2541" }}>{q}</h3>
-              <p>{a}</p>
-            </div>
-          ))}
-        </section>
-      </div>
-      <Footer />
+        <h2 className="text-2xl font-semibold pt-4" style={{ color: "#1c2541" }}>Frequently asked questions</h2>
+        {FAQ.map(([q, a]) => (
+          <div key={q}>
+            <h3 className="font-semibold" style={{ color: "#1c2541" }}>{q}</h3>
+            <p>{a}</p>
+          </div>
+        ))}
+      </section>
+    </div>
+    <Footer />
     </main>
   );
 }
