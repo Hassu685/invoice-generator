@@ -21,6 +21,9 @@ export default function Footer() {
             <Link href="/" className="hover:text-stamp transition-colors">
               Invoice Generator
             </Link>
+            <Link href="/salary-slip-generator" className="hover:text-stamp transition-colors">
+              Salary Slip Generator
+            </Link>
             <Link href="/blog" className="hover:text-stamp transition-colors">
               Guides
             </Link>

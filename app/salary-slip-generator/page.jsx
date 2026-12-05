@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SalarySlipTool from "@/components/SalarySlipTool";
+import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { absoluteUrl } from "@/lib/siteConfig";
 
@@ -50,12 +51,10 @@ const jsonLd = [
 export default function SalarySlipPage() {
   return (
     <main className="min-h-screen">
+      <Header />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-        <nav className="text-sm mb-6" style={{ color: "#6b7280" }}>
-          <Link href="/" style={{ fontWeight: 600, color: "#1c2541" }}>Invoice Tools Hub</Link> · <Link href="/blog">Blog</Link> · <Link href="/about">About</Link>
-        </nav>
 
         <h1 className="text-3xl sm:text-4xl font-bold mb-3" style={{ color: "#1c2541" }}>
           Free Salary Slip Generator
