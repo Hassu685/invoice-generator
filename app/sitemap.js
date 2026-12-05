@@ -16,6 +16,14 @@ export default function sitemap() {
     lastModified: new Date("2026-09-19"),
   }));
 
+  // New tool pages
+  const toolEntries = [
+    {
+      url: absoluteUrl("/salary-slip-generator"),
+      lastModified: new Date("2026-12-05"),
+    },
+  ];
+
   const articleEntries = articles.map((article) => ({
     url: absoluteUrl(`/blog/${article.slug}`),
     lastModified: new Date(
@@ -23,5 +31,5 @@ export default function sitemap() {
     ),
   }));
 
-  return [...staticEntries, ...articleEntries];
+  return [...staticEntries, ...toolEntries, ...articleEntries];
 }
