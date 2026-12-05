@@ -52,7 +52,7 @@ export default function SalarySlipTool() {
   const monthLabel = (() => {
     if (!d.month) return "";
     const [y, m] = d.month.split("-");
-    const names = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     return `${names[Number(m) - 1] || ""} ${y}`;
   })();
 
@@ -198,7 +198,7 @@ export default function SalarySlipTool() {
         .sst-title { font-weight:700; letter-spacing:0.12em; color:#2e7d6b; }
         .sst-small { font-size:0.78rem; color:#6b7280; }
         .sst-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.35rem 1rem; padding:0.9rem 0; }
-        .sst-cols { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+        .sst-cols { display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:start; }
         @media (max-width: 520px) { .sst-cols, .sst-grid { grid-template-columns:1fr; } }
         .sst-table { width:100%; border-collapse:collapse; }
         .sst-table th, .sst-table td { padding:0.4rem 0.5rem; border-bottom:1px solid #e5e7eb; text-align:left; }
