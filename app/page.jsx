@@ -1,187 +1,101 @@
 import Link from "next/link";
-import InvoiceTool from "@/components/InvoiceTool";
+import SalarySlipTool from "@/components/SalarySlipTool";
 import Footer from "@/components/Footer";
-import Faq, { faqJsonLd } from "@/components/Faq";
-import { articles } from "@/lib/blog";
-import { absoluteUrl, siteConfig } from "@/lib/siteConfig";
+import { absoluteUrl } from "@/lib/siteConfig";
+
+const URL_ = absoluteUrl("/salary-slip-generator");
 
 export const metadata = {
-  title: "Free Invoice Generator — Create PDF Invoices Online | Invoice Tools Hub",
+  title: "Free Salary Slip Generator — Create PDF Pay Slips Online | Invoice Tools Hub",
   description:
-    "Create professional invoices online for free, customize your invoice, and download it as a PDF without creating an account.",
-  alternates: { canonical: absoluteUrl("/") },
+    "Create a professional salary slip online for free. Add earnings and deductions, see the net salary instantly, and save as PDF. Works for PKR, INR, BDT and more. No sign-up.",
+  alternates: { canonical: URL_ },
   openGraph: {
-    title: "Free Invoice Generator — Create PDF Invoices Online | Invoice Tools Hub",
-    description:
-      "Create professional invoices online for free, customize your invoice, and download it as a PDF without creating an account.",
-    url: absoluteUrl("/"),
+    title: "Free Salary Slip Generator — Create PDF Pay Slips Online",
+    description: "Add earnings and deductions, get the net salary, and save a PDF pay slip. No sign-up.",
+    url: URL_,
     type: "website",
   },
 };
 
-const GUIDE_SLUGS = [
-  "how-to-create-a-professional-invoice",
-  "what-should-an-invoice-include",
-  "invoice-vs-receipt",
-  "freelance-invoice-guide",
+const FAQ = [
+  ["What is a salary slip?", "A salary slip (pay slip) is a document an employer gives an employee each month showing gross salary, deductions such as tax and provident fund, and the net amount paid."],
+  ["Is this salary slip generator free?", "Yes. It is free, needs no sign-up, and your data stays in your browser."],
+  ["How do I download the salary slip as a PDF?", "Click the Download / Print PDF button and choose “Save as PDF” as the destination in the print window."],
+  ["How is net salary calculated?", "Net salary = total earnings (gross salary) minus total deductions."],
+  ["Can I use it for Pakistan, India or Bangladesh?", "Yes. Choose PKR, INR or BDT, and add allowances and deductions that match your payroll, such as house rent, medical, income tax or provident fund."],
 ];
 
-export default function HomePage() {
-  const featuredGuides = GUIDE_SLUGS.map((slug) =>
-    articles.find((a) => a.slug === slug)
-  ).filter(Boolean);
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Salary Slip Generator",
+    url: URL_,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map(([q, a]) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  },
+];
 
+export default function SalarySlipPage() {
   return (
     <main className="min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd()) }}
-      />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <InvoiceTool />
+        <nav className="text-sm mb-6" style={{ color: "#6b7280" }}>
+          <Link href="/" style={{ fontWeight: 600, color: "#1c2541" }}>Invoice Tools Hub</Link> · <Link href="/blog">Blog</Link> · <Link href="/about">About</Link>
+        </nav>
 
-      {/* SEO / educational content below the tool */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-8 py-14 sm:py-20 space-y-16">
-        <section>
-          <h2 className="font-display text-2xl font-semibold text-ink mb-4">
-            How to Create an Invoice
-          </h2>
-          <ol className="list-decimal pl-5 space-y-2 text-ink-light leading-relaxed">
-            <li>
-              Enter your business details and your client's details at the
-              top of the form.
-            </li>
-            <li>
-              Set an invoice number, issue date, and due date so the invoice
-              is easy to track and reference later.
-            </li>
-            <li>
-              Add each line item with a description, quantity, and rate — the
-              subtotal is calculated automatically.
-            </li>
-            <li>
-              Apply tax or a discount if they apply, and add any notes about
-              payment terms or instructions.
-            </li>
-            <li>
-              Preview the result on the right, then click{" "}
-              <strong>Download PDF</strong> to save it to your device.
-            </li>
+        <h1 className="text-3xl sm:text-4xl font-bold mb-3" style={{ color: "#1c2541" }}>
+          Free Salary Slip Generator
+        </h1>
+        <p className="mb-8 max-w-2xl" style={{ color: "#4b5563" }}>
+          Fill in the employee and company details, add earnings and deductions, and get a clean
+          salary slip with the net pay worked out for you. Save it as a PDF in one click. No sign-up.
+        </p>
+
+        <SalarySlipTool />
+
+        <section className="mt-14 max-w-3xl space-y-4" style={{ color: "#374151" }}>
+          <h2 className="text-2xl font-semibold" style={{ color: "#1c2541" }}>What goes on a salary slip?</h2>
+          <p>
+            A good salary slip lists the company and employee details, the pay month, every earning
+            (basic salary, house rent, medical, transport and other allowances), every deduction
+            (income tax, provident fund, loans), and the final net salary. It helps employees prove
+            income for loans, visas and rentals, and helps small businesses keep clear payroll records.
+          </p>
+          <h2 className="text-2xl font-semibold" style={{ color: "#1c2541" }}>How to make a salary slip</h2>
+          <ol className="list-decimal pl-6 space-y-1">
+            <li>Choose the currency and salary month.</li>
+            <li>Enter the company and employee details.</li>
+            <li>Add each earning and deduction with its amount.</li>
+            <li>Check the net salary in the preview.</li>
+            <li>Click Download / Print PDF and save the file.</li>
           </ol>
-        </section>
-
-        <section>
-          <h2 className="font-display text-2xl font-semibold text-ink mb-4">
-            What Should an Invoice Include?
-          </h2>
-          <p className="text-ink-light leading-relaxed mb-4">
-            A complete invoice should include your business or sender
-            information, your client's information, an invoice number, the
-            issue and due dates, a description of each item or service
-            provided, quantity and rate for each line item, a subtotal, any
-            taxes or discounts, the total amount due, your payment terms, and
-            any relevant notes.
+          <p>
+            Need to bill a client instead? Try our <Link href="/" style={{ color: "#2e7d6b", fontWeight: 600 }}>free invoice generator</Link>.
           </p>
-          <p className="text-ink-light leading-relaxed">
-            For a closer look at each field and why it matters, read our
-            guide on{" "}
-            <Link
-              href="/blog/what-should-an-invoice-include"
-              className="text-stamp hover:text-stamp-dark underline"
-            >
-              what an invoice should include
-            </Link>
-            .
-          </p>
-        </section>
 
-        <section>
-          <h2 className="font-display text-2xl font-semibold text-ink mb-4">
-            Who Can Use This Invoice Generator?
-          </h2>
-          <p className="text-ink-light leading-relaxed">
-            This tool works for anyone who bills clients directly —
-            freelancers, consultants, developers, designers, photographers,
-            and writers, as well as agencies, contractors, and small
-            businesses billing one or several clients. If you need to send a
-            clear, itemized invoice without setting up an accounting system,
-            it's built for that.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-display text-2xl font-semibold text-ink mb-4">
-            Why Use a Free Online Invoice Generator?
-          </h2>
-          <p className="text-ink-light leading-relaxed">
-            Building an invoice from scratch in a word processor or
-            spreadsheet takes time and often produces inconsistent results
-            between invoices. This tool handles the layout, math, and
-            formatting for you — you fill in the details, see the result
-            update live, and download a clean PDF in a couple of minutes,
-            without paying for software or creating an account.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-display text-2xl font-semibold text-ink mb-4">
-            Is My Invoice Data Stored?
-          </h2>
-          <p className="text-ink-light leading-relaxed">
-            No. The details you type into the invoice form — client
-            information, line items, amounts, notes — are processed entirely
-            in your browser to build the live preview and the downloaded
-            PDF. That data is not transmitted to or stored on our servers,
-            and it's cleared if you close or refresh the page. Like most
-            websites, this site may use standard analytics, and may in the
-            future display advertising (such as Google AdSense); those
-            systems operate independently of the invoice tool and are
-            described in full in our{" "}
-            <Link
-              href="/privacy-policy"
-              className="text-stamp hover:text-stamp-dark underline"
-            >
-              Privacy Policy
-            </Link>
-            .
-          </p>
-        </section>
-
-        <Faq />
-
-        <section>
-          <h2 className="font-display text-2xl font-semibold text-ink mb-4">
-            Invoice Guides
-          </h2>
-          <p className="text-ink-light leading-relaxed mb-6">
-            A few practical guides if you want more detail on getting
-            invoices right.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {featuredGuides.map((g) => (
-              <Link
-                key={g.slug}
-                href={`/blog/${g.slug}`}
-                className="block bg-white/60 border border-ink/10 rounded-lg p-4 hover:border-stamp/40 hover:bg-white transition-colors"
-              >
-                <p className="text-sm font-medium text-ink leading-snug mb-1">
-                  {g.title}
-                </p>
-                <p className="text-xs text-ink-faint leading-relaxed">
-                  {g.description}
-                </p>
-              </Link>
-            ))}
-          </div>
-          <Link
-            href="/blog"
-            className="inline-block mt-4 text-sm text-stamp hover:text-stamp-dark underline"
-          >
-            View all guides →
-          </Link>
+          <h2 className="text-2xl font-semibold pt-4" style={{ color: "#1c2541" }}>Frequently asked questions</h2>
+          {FAQ.map(([q, a]) => (
+            <div key={q}>
+              <h3 className="font-semibold" style={{ color: "#1c2541" }}>{q}</h3>
+              <p>{a}</p>
+            </div>
+          ))}
         </section>
       </div>
-
       <Footer />
     </main>
   );
