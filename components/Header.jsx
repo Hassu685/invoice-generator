@@ -7,6 +7,7 @@ import { useState } from "react";
 const NAV_LINKS = [
   { href: "/", label: "Invoice Generator" },
   { href: "/salary-slip-generator", label: "Salary Slip" },
+  { href: "/quotation-maker", label: "Quotation" },
   { href: "/blog", label: "Guides" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },

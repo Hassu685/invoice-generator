@@ -147,6 +147,42 @@ export default function HomePage() {
           </p>
         </section>
 
+        <section>
+          <h2 className="font-display text-2xl font-semibold text-ink mb-4">
+            More Free Tools
+          </h2>
+          <p className="text-ink-light leading-relaxed mb-6">
+            Beyond invoices, these free tools run in your browser too. No
+            sign-up, and nothing is stored on our servers.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Link
+              href="/salary-slip-generator"
+              className="block bg-white/60 border border-ink/10 rounded-lg p-4 hover:border-stamp/40 hover:bg-white transition-colors"
+            >
+              <p className="text-sm font-medium text-ink leading-snug mb-1">
+                Salary Slip Generator
+              </p>
+              <p className="text-xs text-ink-faint leading-relaxed">
+                Add earnings and deductions, get the net salary, and save a
+                pay slip as PDF.
+              </p>
+            </Link>
+            <Link
+              href="/quotation-maker"
+              className="block bg-white/60 border border-ink/10 rounded-lg p-4 hover:border-stamp/40 hover:bg-white transition-colors"
+            >
+              <p className="text-sm font-medium text-ink leading-snug mb-1">
+                Quotation Maker
+              </p>
+              <p className="text-xs text-ink-faint leading-relaxed">
+                Send clients a clear price quote with items, tax, and a
+                validity date, as a PDF.
+              </p>
+            </Link>
+          </div>
+        </section>
+
         <Faq />
 
         <section>

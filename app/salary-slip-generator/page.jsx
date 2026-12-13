@@ -1,6 +1,6 @@
 import Link from "next/link";
 import SalarySlipTool from "@/components/SalarySlipTool";
-import SalaryHeader from "@/components/SalaryHeader";
+import ToolHeader from "@/components/ToolHeader";
 import Footer from "@/components/Footer";
 import { absoluteUrl } from "@/lib/siteConfig";
 
@@ -51,7 +51,7 @@ const jsonLd = [
 export default function SalarySlipPage() {
   return (
     <main className="min-h-screen">
-    <SalaryHeader />
+    <ToolHeader />
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
@@ -83,7 +83,7 @@ export default function SalarySlipPage() {
           <li>Click Download / Print PDF and save the file.</li>
         </ol>
         <p>
-          Need to bill a client instead? Try our <Link href="/" style={{ color: "#2e7d6b", fontWeight: 600 }}>free invoice generator</Link>.
+          Need to bill a client instead? Try our <Link href="/" style={{ color: "#2e7d6b", fontWeight: 600 }}>free invoice generator</Link> or the <Link href="/quotation-maker" style={{ color: "#2e7d6b", fontWeight: 600 }}>free quotation maker</Link>.
         </p>
 
         <h2 className="text-2xl font-semibold pt-4" style={{ color: "#1c2541" }}>Frequently asked questions</h2>

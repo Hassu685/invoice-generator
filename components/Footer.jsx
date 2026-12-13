@@ -24,6 +24,9 @@ export default function Footer() {
             <Link href="/salary-slip-generator" className="hover:text-stamp transition-colors">
               Salary Slip Generator
             </Link>
+            <Link href="/quotation-maker" className="hover:text-stamp transition-colors">
+              Quotation Maker
+            </Link>
             <Link href="/blog" className="hover:text-stamp transition-colors">
               Guides
             </Link>

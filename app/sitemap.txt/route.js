@@ -10,6 +10,8 @@ export function GET() {
         "/privacy-policy",
         "/terms",
         "/blog",
+        "/salary-slip-generator",
+        "/quotation-maker",
     ];
 
     const articleRoutes = articles.map(

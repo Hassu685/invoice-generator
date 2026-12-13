@@ -22,6 +22,10 @@ export default function sitemap() {
       url: absoluteUrl("/salary-slip-generator"),
       lastModified: new Date("2026-12-05"),
     },
+    {
+      url: absoluteUrl("/quotation-maker"),
+      lastModified: new Date("2026-12-13"),
+    },
   ];
 
   const articleEntries = articles.map((article) => ({
