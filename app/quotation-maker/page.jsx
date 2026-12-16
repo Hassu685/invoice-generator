@@ -7,7 +7,7 @@ import { absoluteUrl } from "@/lib/siteConfig";
 const URL_ = absoluteUrl("/quotation-maker");
 
 export const metadata = {
-  title: "Free Quotation Maker — Create PDF Quotes Online | Invoice Tools Hub",
+  title: "Free Quotation Maker — Create PDF Quotes Online",
   description:
     "Make a professional quotation online for free. Add items, discount and tax, set a validity date, and save as PDF. Works for PKR, INR, BDT and more. No sign-up.",
   alternates: { canonical: URL_ },

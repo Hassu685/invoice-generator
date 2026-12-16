@@ -7,7 +7,7 @@ import { absoluteUrl } from "@/lib/siteConfig";
 const URL_ = absoluteUrl("/salary-slip-generator");
 
 export const metadata = {
-  title: "Free Salary Slip Generator — Create PDF Pay Slips Online | Invoice Tools Hub",
+  title: "Free Salary Slip Generator — Create PDF Pay Slips Online",
   description:
     "Create a professional salary slip online for free. Add earnings and deductions, see the net salary instantly, and save as PDF. Works for PKR, INR, BDT and more. No sign-up.",
   alternates: { canonical: URL_ },
